@@ -1,0 +1,21 @@
+appId: rip.edu.hub
+productName: EDU.RIP
+directories:
+  buildResources: build
+  output: dist
+files:
+  - "!**/.vscode/*"
+  - "!src/*"
+  - "!electron.vite.config.*"
+  - "!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}"
+asarUnpack:
+  - "node_modules/7zip-bin/**/*"
+win:
+  executableName: EDU.RIP
+  requestedExecutionLevel: asInvoker
+  target:
+    - target: portable
+      arch:
+        - x64
+portable:
+  artifactName: "EDU.RIP-Portable-${version}.exe"
