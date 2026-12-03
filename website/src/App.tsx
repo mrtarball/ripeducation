@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 import React, { useEffect, useState } from 'react'
 import { HeroMonolithCanvas } from './components/HeroMonolithCanvas'
+import { HeroVisualDeck } from './components/HeroVisualDeck'
 import { HorizontalGlassShowcase } from './components/HorizontalGlassShowcase'
 import { InteractiveLabs } from './components/InteractiveLabs'
 import {
@@ -268,14 +269,14 @@ export const App: React.FC = () => {
         </div>
       </header>
 
-      {/* ==================== ACT 00: MONUMENTAL 3D HERO ==================== */}
+      {/* ==================== ACT 00: FLAGSHIP 3D GLASS HERO ==================== */}
       <section
         id="hero"
         className="relative min-h-screen flex flex-col justify-between pt-24 pb-7 px-5 sm:px-8 lg:px-12 overflow-hidden"
       >
         <HeroMonolithCanvas scrollProgress={heroProgress} />
 
-        {/* Subtle Top Vignette */}
+        {/* Subtle Bottom Vignette */}
         <div
           aria-hidden="true"
           className="absolute inset-x-0 bottom-0 h-44 pointer-events-none"
@@ -285,55 +286,64 @@ export const App: React.FC = () => {
         />
 
         <div className="relative z-10 max-w-[1280px] w-full mx-auto my-auto py-4">
-          <div className="max-w-3xl space-y-6">
-            {/* Telemetry Eyebrow */}
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] backdrop-blur-md border border-white/12 font-mono-tech text-[11px] text-[#dce5f4]">
-              <span className="w-2 h-2 rounded-full bg-[#34d399] shadow-[0_0_10px_#34d399]" />
-              <span>WINDOWS 10/11 PORTABLE • ZERO UAC • SCREEN-SHARE PROOF</span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+            {/* Left Editorial Thesis Column */}
+            <div className="lg:col-span-6 space-y-6">
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.045] backdrop-blur-md border border-white/14 font-mono-tech text-[11px] text-[#dce5f4]">
+                <span className="w-2 h-2 rounded-full bg-[#34d399] shadow-[0_0_10px_#34d399]" />
+                <span>WINDOWS 10/11 PORTABLE • ZERO UAC • SCREEN-SHARE PROOF</span>
+              </div>
+
+              <h1 className="font-monument font-extrabold text-[clamp(1.75rem,2.55vw,2.68rem)] leading-[1.06] tracking-[-0.03em] text-[#f4f7fb]">
+                <RevealText delayMs={90} className="sm:whitespace-nowrap">
+                  ZERO ADMIN.
+                </RevealText>
+                <br />
+                <RevealText delayMs={180} className="sm:whitespace-nowrap">
+                  ZERO TRACES.
+                </RevealText>
+                <br />
+                <RevealText delayMs={270} className="sm:whitespace-nowrap">
+                  <span className="bg-gradient-to-r from-[#38bdf8] via-[#e2e8f0] to-[#818cf8] bg-clip-text text-transparent">
+                    ALL YOUR WORLDS.
+                  </span>
+                </RevealText>
+              </h1>
+
+              <p className="max-w-lg text-sm sm:text-[15px] text-[#9aa7bd] leading-relaxed">
+                One 89.8 MB portable executable for Minecraft (Modrinth, CurseForge &amp; live TCP
+                servers), Roblox, Epic Games + No-Admin DirectX, Eden Nintendo Switch, Cloud Gaming,
+                and Ghost Protocol stealth — built to run cleanly from any PC or USB stick.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <MagneticButton
+                  href={PORTABLE_EXE_URL}
+                  download
+                  cursorLabel="89.8 MB"
+                  className="cta-monolith inline-flex items-center gap-3 px-6 py-3.5 rounded-full font-display font-bold text-sm"
+                >
+                  <ArrowDownToLine size={17} />
+                  <span>Download EDU.RIP Portable</span>
+                  <span className="font-mono-tech text-[11px] px-2 py-0.5 rounded-full bg-black/10">
+                    .EXE
+                  </span>
+                </MagneticButton>
+
+                <MagneticButton
+                  href="#journey"
+                  cursorLabel="EXPLORE"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white/[0.045] hover:bg-white/[0.1] backdrop-blur-md border border-white/15 font-display font-semibold text-sm text-white transition-all"
+                >
+                  <span>Start Journey</span>
+                  <ArrowDown size={15} className="text-[#38bdf8]" />
+                </MagneticButton>
+              </div>
             </div>
 
-            {/* Monumental Editorial Split-Line Headline (Always Fits Above the Fold) */}
-            <h1 className="font-monument font-extrabold text-[clamp(2.25rem,5.3vw,5.15rem)] leading-[0.96] tracking-[-0.045em] text-[#f4f7fb]">
-              <RevealText delayMs={100}>ZERO ADMIN.</RevealText>
-              <br />
-              <RevealText delayMs={200}>ZERO TRACES.</RevealText>
-              <br />
-              <RevealText delayMs={300}>
-                <span className="bg-gradient-to-r from-[#38bdf8] via-[#e2e8f0] to-[#818cf8] bg-clip-text text-transparent">
-                  ALL YOUR WORLDS.
-                </span>
-              </RevealText>
-            </h1>
-
-            <p className="max-w-xl text-sm sm:text-base text-[#9aa7bd] leading-relaxed">
-              One 89.8 MB portable executable for Minecraft (Modrinth, CurseForge &amp; live TCP
-              servers), Roblox, Epic Games + No-Admin DirectX, Eden Nintendo Switch, Cloud Gaming,
-              and Ghost Protocol stealth — built to run cleanly from any PC or USB stick.
-            </p>
-
-            {/* Primary CTA Row */}
-            <div className="flex flex-wrap items-center gap-3.5 pt-1">
-              <MagneticButton
-                href={PORTABLE_EXE_URL}
-                download
-                cursorLabel="89.8 MB"
-                className="cta-monolith inline-flex items-center gap-3 px-7 py-3.5 rounded-full font-display font-bold text-sm sm:text-base"
-              >
-                <ArrowDownToLine size={17} />
-                <span>Download EDU.RIP Portable</span>
-                <span className="font-mono-tech text-[11px] px-2 py-0.5 rounded-full bg-black/10">
-                  .EXE
-                </span>
-              </MagneticButton>
-
-              <MagneticButton
-                href="#journey"
-                cursorLabel="EXPLORE"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-white/[0.04] hover:bg-white/[0.09] backdrop-blur-md border border-white/15 font-display font-semibold text-sm text-white transition-all"
-              >
-                <span>Begin the 5-Act Journey</span>
-                <ArrowDown size={15} className="text-[#38bdf8]" />
-              </MagneticButton>
+            {/* Right Sculptural 3D Liquid-Glass Hardware Stage */}
+            <div className="lg:col-span-6">
+              <HeroVisualDeck onInspectImage={setLightbox} />
             </div>
           </div>
         </div>
